@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# 🏕️ Бункер Онлайн: Новий світ
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Онлайн-версія кооперативної дискусійної гри **«Бункер»** від молодіжного простору **«Повір у себе»**.
 
-Currently, two official plugins are available:
+**🔗 Грати зараз:** https://s1lect.github.io/bunker-online-new-world/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Що це
 
-## React Compiler
+Катастрофа насувається, а місце в бункері є лише для половини гравців. Кожен
+отримує 6 карток персонажа (Професія, Біологія, Здоров'я, Хобі, Багаж, Факт)
+та 1 Особливу умову. Протягом 5 раундів гравці по черзі відкривають картки,
+аргументують свою корисність і голосують, хто стане вигнанцем. Хто
+залишиться — потрапляє у бункер і перемагає.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Це повноцінна цифрова версія фізичної гри, не просто макет:
 
-## Expanding the Oxlint configuration
+- **Реальний мультиплеєр** — кімнати за коротким кодом, пряме з'єднання
+  гравців через WebRTC (PeerJS), без власного сервера.
+- **Удвічі більша база карток**, ніж в оригінальній грі: 100 професій,
+  64 картки Біології/Здоров'я/Хобі, 80 предметів Багажу, 102 факти,
+  64 Особливі умови, 20 Катастроф, 42 Загрози, 60 карток Бункера.
+- **Повний ігровий цикл**: дослідження бункера, коло відкриття карток,
+  голосування з переголосуванням при нічиї, вигнання, фінальне розкриття,
+  розширений фінал «Історія виживання» з картками Загроз.
+- **Панелі гравців**, які не перекривають одна одну: клік на гравця
+  відкриває його картки в окремій бічній панелі-інспекторі.
+- Анімовані перевороти карток, індикатори ходу й мовлення, прогрес-бари
+  ресурсів (вода/їжа/енергія), власна камера в своєму відео-тайлі.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Технології
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+React 19 + TypeScript + Vite, Tailwind CSS v4, Framer Motion, Zustand,
+PeerJS (P2P WebRTC data channels), жодного бекенду — повністю статичний сайт.
+
+## Розробка
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Деплой
+
+Автоматичний деплой на GitHub Pages через `.github/workflows/deploy.yml`
+при кожному пуші в `main`.
+
+## Структура
+
+- `src/data/` — база карток (можна редагувати/розширювати)
+- `src/game/` — типи, ігровий рушій (reducer) і zustand-стор
+- `src/net/` — P2P-з'єднання кімнат на PeerJS
+- `src/components/`, `src/pages/` — інтерфейс
